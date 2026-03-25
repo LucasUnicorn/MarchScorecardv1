@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unicorn Marketers - March 2026 Marketing Scorecard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --brand-primary: #2483C4;
+      --brand-primary-light: #4DA3E0;
+      --brand-primary-glow: rgba(36, 131, 196, 0.15);
+      --navy-dark: #191E28;
+      --navy-surface: #1f2533;
+      --cyan-accent: #00aae9;
+      --success: #28c840;
+      --error: #ff5f57;
+      --warning: #febc2e;
+      --white: #ffffff;
+      --text-primary: #191E28;
+      --text-muted: #9ca3af;
+      --text-secondary: #555e6b;
+      --bg-light: #f3fbff;
+      --bg-page: #f8fafb;
+      --card-border: rgba(25, 30, 40, 0.08);
+      --card-border-hover: rgba(25, 30, 40, 0.16);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* HERO */
+    .hero {
+      background: var(--navy-dark);
+      padding: 48px 24px 56px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      right: -15%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, var(--brand-primary-glow) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(0, 170, 233, 0.06) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(36, 131, 196, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(36, 131, 196, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .hero-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(36, 131, 196, 0.12);
+      border: 1px solid rgba(36, 131, 196, 0.25);
+      color: var(--brand-primary-light);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+    .hero h1 span { color: var(--brand-primary-light); }
+    .hero-subtitle {
+      color: var(--text-muted);
+      font-size: 16px;
+      margin-bottom: 36px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .hero-stat {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 24px;
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .hero-stat:hover {
+      transform: translateY(-2px);
+      border-color: rgba(36, 131, 196, 0.3);
+    }
+    .hero-stat-value {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--brand-primary-light);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .hero-stat-value.green { color: var(--success); }
+    .hero-stat-value.cyan { color: var(--cyan-accent); }
+    .hero-stat-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* MAIN */
+    .main {
+      max-width: 1200px;
+      margin: -24px auto 0;
+      padding: 0 24px 60px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* NOTE BANNER */
+    .note-banner {
+      background: var(--white);
+      border: 1px solid var(--card-border);
+      border-left: 4px solid var(--brand-primary);
+      border-radius: 8px;
+      padding: 14px 20px;
+      margin-bottom: 24px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .note-banner strong { color: var(--text-primary); }
+
+    /* SECTION CARDS */
+    .section {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 24px;
+      border: 1px solid var(--card-border);
+      transition: border-color 0.2s ease;
+    }
+    .section:hover { border-color: var(--card-border-hover); }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .section-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .section-icon.blue { background: rgba(36, 131, 196, 0.1); }
+    .section-icon.green { background: rgba(40, 200, 64, 0.1); }
+    .section-icon.gold { background: rgba(254, 188, 46, 0.1); }
+    .section-icon.red { background: rgba(255, 95, 87, 0.1); }
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy-dark);
+    }
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* METRIC GRID */
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 16px;
+    }
+    .metric-card {
+      background: var(--bg-light);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+    .metric-card-value {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--navy-dark);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .metric-card-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .metric-card-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* PIPELINE */
+    .pipeline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 24px 0;
+      overflow-x: auto;
+    }
+    .pipeline-stage { flex: 1; min-width: 120px; text-align: center; }
+    .pipeline-circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 8px;
+      font-size: 22px;
+      font-weight: 800;
+      color: white;
+    }
+    .pipeline-circle.step1 { background: linear-gradient(135deg, var(--brand-primary), var(--brand-primary-light)); }
+    .pipeline-circle.step2 { background: linear-gradient(135deg, #1a7ab5, var(--cyan-accent)); }
+    .pipeline-circle.step3 { background: linear-gradient(135deg, #d4960c, var(--warning)); }
+    .pipeline-circle.step4 { background: linear-gradient(135deg, #1e9e38, var(--success)); }
+    .pipeline-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+    .pipeline-sub { font-size: 11px; color: var(--text-muted); }
+    .pipeline-arrow { color: #cbd5e1; font-size: 20px; flex-shrink: 0; }
+
+    /* TABLES */
+    .source-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+    .source-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 10px 16px;
+      border-bottom: 2px solid rgba(25, 30, 40, 0.06);
+    }
+    .source-table th.right { text-align: right; }
+    .source-table td {
+      padding: 12px 16px;
+      font-size: 14px;
+      border-bottom: 1px solid rgba(25, 30, 40, 0.04);
+      color: var(--text-primary);
+    }
+    .source-table td.right { text-align: right; }
+    .source-table tr:last-child td { border-bottom: none; }
+
+    .source-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .source-tag.meta { background: rgba(36, 131, 196, 0.1); color: var(--brand-primary); }
+    .source-tag.cold { background: rgba(254, 188, 46, 0.12); color: #a37800; }
+    .source-tag.organic { background: rgba(40, 200, 64, 0.1); color: #1a7a2d; }
+    .source-tag.google { background: rgba(255, 95, 87, 0.1); color: #cc3d36; }
+    .source-tag.other { background: rgba(25, 30, 40, 0.06); color: var(--text-secondary); }
+
+    .bar-container { width: 80px; height: 8px; background: rgba(25, 30, 40, 0.06); border-radius: 4px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 4px; }
+    .bar-fill.meta { background: linear-gradient(90deg, var(--brand-primary), var(--brand-primary-light)); }
+    .bar-fill.cold { background: linear-gradient(90deg, #d4960c, var(--warning)); }
+    .bar-fill.organic { background: linear-gradient(90deg, #1e9e38, var(--success)); }
+    .bar-fill.google { background: linear-gradient(90deg, #cc3d36, var(--error)); }
+    .bar-fill.other { background: linear-gradient(90deg, #6b7280, #9ca3af); }
+
+    /* No-show rate badge */
+    .rate-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .rate-badge.good { background: rgba(40, 200, 64, 0.1); color: #1a7a2d; }
+    .rate-badge.warn { background: rgba(254, 188, 46, 0.12); color: #a37800; }
+    .rate-badge.bad { background: rgba(255, 95, 87, 0.1); color: #cc3d36; }
+
+    /* DEALS */
+    .deal-item {
+      display: flex;
+      align-items: center;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(25, 30, 40, 0.04);
+      gap: 16px;
+    }
+    .deal-item:last-child { border-bottom: none; }
+    .deal-number {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--brand-primary), var(--brand-primary-light));
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .deal-info { flex: 1; }
+    .deal-name { font-size: 14px; font-weight: 600; color: var(--navy-dark); }
+    .deal-business { font-size: 13px; color: var(--text-muted); }
+    .deal-date { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+
+    /* SUMMARY ROW */
+    .summary-row {
+      background: var(--navy-dark);
+      border-radius: 10px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 16px;
+    }
+    .summary-row span { color: var(--text-muted); font-size: 13px; font-weight: 500; }
+    .summary-row strong { color: var(--white); font-size: 16px; font-weight: 700; }
+
+    /* TWO COL */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    @media (max-width: 768px) {
+      .two-col { grid-template-columns: 1fr; }
+      .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .footer {
+      text-align: center;
+      padding: 32px 24px;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .chart-container { position: relative; height: 260px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="badge">Prepared by Unicorn Marketers</div>
+      <h1>March 2026 <span>Marketing Scorecard</span></h1>
+      <p class="hero-subtitle">Monthly performance overview - Data through March 25, 2026</p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-value">52</div>
+          <div class="hero-stat-label">Applications</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value cyan">83</div>
+          <div class="hero-stat-label">Booked Calls</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value" style="color: var(--warning);">22</div>
+          <div class="hero-stat-label">Assessments</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value green">8</div>
+          <div class="hero-stat-label">Deals Closed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <div class="note-banner">
+      <strong>Draft Report:</strong> This scorecard contains partial March data through 3/25. Final numbers will be updated after March 31.
+    </div>
+
+    <!-- FUNNEL -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon blue">&#9660;</div>
+        <div>
+          <div class="section-title">Sales Funnel Overview</div>
+          <div class="section-subtitle">Full pipeline from application to close</div>
+        </div>
+      </div>
+
+      <div class="pipeline">
+        <div class="pipeline-stage">
+          <div class="pipeline-circle step1">52</div>
+          <div class="pipeline-label">Applications</div>
+          <div class="pipeline-sub">Unique leads</div>
+        </div>
+        <div class="pipeline-arrow">&#10140;</div>
+        <div class="pipeline-stage">
+          <div class="pipeline-circle step2">83</div>
+          <div class="pipeline-label">Booked Calls</div>
+          <div class="pipeline-sub">Incl. cold email</div>
+        </div>
+        <div class="pipeline-arrow">&#10140;</div>
+        <div class="pipeline-stage">
+          <div class="pipeline-circle step3">22</div>
+          <div class="pipeline-label">Assessments</div>
+          <div class="pipeline-sub">26.5% of calls</div>
+        </div>
+        <div class="pipeline-arrow">&#10140;</div>
+        <div class="pipeline-stage">
+          <div class="pipeline-circle step4">8</div>
+          <div class="pipeline-label">Deals Closed</div>
+          <div class="pipeline-sub">36.4% close rate</div>
+        </div>
+      </div>
+
+      <div class="metric-grid">
+        <div class="metric-card">
+          <div class="metric-card-value" style="color: var(--brand-primary);">65.4%</div>
+          <div class="metric-card-label">App to Booked</div>
+          <div class="metric-card-sub">34 of 52 apps booked</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-card-value" style="color: var(--success);">86.7%</div>
+          <div class="metric-card-label">Show-up Rate</div>
+          <div class="metric-card-sub">72 of 83 showed</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-card-value" style="color: #d4960c;">26.5%</div>
+          <div class="metric-card-label">Call to Assessment</div>
+          <div class="metric-card-sub">22 of 83 calls</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-card-value" style="color: #d4960c;">36.4%</div>
+          <div class="metric-card-label">Assessment to Close</div>
+          <div class="metric-card-sub">8 of 22 assessments</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-card-value" style="color: var(--cyan-accent);">9.6%</div>
+          <div class="metric-card-label">Call to Close</div>
+          <div class="metric-card-sub">8 of 83 calls</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <!-- APPLICATIONS BY SOURCE -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-icon blue">&#128200;</div>
+          <div>
+            <div class="section-title">Applications by Source</div>
+            <div class="section-subtitle">52 unique applications via Typeform</div>
+          </div>
+        </div>
+        <table class="source-table">
+          <thead><tr><th>Source</th><th>Count</th><th>Share</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="source-tag meta">Meta</span></td>
+              <td><strong>35</strong></td>
+              <td><div style="display:flex;align-items:center;gap:8px;"><div class="bar-container"><div class="bar-fill meta" style="width:67.3%"></div></div>67.3%</div></td>
+            </tr>
+            <tr>
+              <td><span class="source-tag other">Direct / Unknown</span></td>
+              <td><strong>12</strong></td>
+              <td><div style="display:flex;align-items:center;gap:8px;"><div class="bar-container"><div class="bar-fill other" style="width:23.1%"></div></div>23.1%</div></td>
+            </tr>
+            <tr>
+              <td><span class="source-tag organic">Organic</span></td>
+              <td><strong>3</strong></td>
+              <td><div style="display:flex;align-items:center;gap:8px;"><div class="bar-container"><div class="bar-fill organic" style="width:5.8%"></div></div>5.8%</div></td>
+            </tr>
+            <tr>
+              <td><span class="source-tag google">Google</span></td>
+              <td><strong>1</strong></td>
+              <td><div style="display:flex;align-items:center;gap:8px;"><div class="bar-container"><div class="bar-fill google" style="width:1.9%"></div></div>1.9%</div></td>
+            </tr>
+            <tr>
+              <td><span class="source-tag other">Other</span></td>
+              <td><strong>1</strong></td>
+              <td><div style="display:flex;align-items:center;gap:8px;"><div class="bar-container"><div class="bar-fill other" style="width:1.9%"></div></div>1.9%</div></td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="margin-top: 12px; padding: 10px 14px; background: var(--bg-light); border-radius: 8px; font-size: 12px; color: var(--text-secondary);">
+          Note: Application source data comes from UTM tracking. The 6 additional apps beyond the 46 captured in Slack are being reconciled with Typeform.
+        </div>
+      </div>
+
+      <!-- BOOKED CALLS BY SOURCE -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-icon blue">&#128222;</div>
+          <div>
+            <div class="section-title">Booked Calls by Source</div>
+            <div class="section-subtitle">83 unique calls booked in March</div>
+          </div>
+        </div>
+        <table class="source-table">
+          <thead><tr><th>Source</th><th>Count</th><th>Share</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="source-tag meta">Meta</span></td>
+              <td><strong>38</strong></td>
+              <td><div style="display:flex;align-items:center;gap:8px;"><div class="bar-container"><div class="bar-fill meta" style="width:45.8%"></div></div>45.8%</div></td>
+            </tr>
+            <tr>
+              <td><span class="source-tag other">Unknown / Blank</span></td>
+              <td><strong>12</strong></td>
+              <td><div style="display:flex;align-items:center;gap:8px;"><div class="bar-container"><div class="bar-fill other" style="width:14.5%"></div></div>14.5%</div></td>
+            </tr>
+            <tr>
+              <td><span class="source-tag cold">Ikoni Digital</span></td>
+              <td><strong>11</strong></td>
+              <td><div style="display:flex;align-items:center;gap:8px;"><div class="bar-container"><div class="bar-fill cold" style="width:13.3%"></div></div>13.3%</div></td>
+            </tr>
+            <tr>
+              <td><span class="source-tag cold">Cold Outreach</span></td>
+              <td><strong>10</strong></td>
+              <td><div style="display:flex;align-items:center;gap:8px;"><div class="bar-container"><div class="bar-fill cold" style="width:12%"></div></div>12.0%</div></td>
+            </tr>
+            <tr>
+              <td><span class="source-tag cold">Wolfscale</span></td>
+              <td><strong>6</strong></td>
+              <td><div style="display:flex;align-items:center;gap:8px;"><div class="bar-container"><div class="bar-fill cold" style="width:7.2%"></div></div>7.2%</div></td>
+            </tr>
+            <tr>
+              <td><span class="source-tag organic">Organic</span></td>
+              <td><strong>2</strong></td>
+              <td><div style="display:flex;align-items:center;gap:8px;"><div class="bar-container"><div class="bar-fill organic" style="width:2.4%"></div></div>2.4%</div></td>
+            </tr>
+            <tr>
+              <td><span class="source-tag cold">NuOpp</span></td>
+              <td><strong>1</strong></td>
+              <td><div style="display:flex;align-items:center;gap:8px;"><div class="bar-container"><div class="bar-fill cold" style="width:1.2%"></div></div>1.2%</div></td>
+            </tr>
+            <tr>
+              <td><span class="source-tag other">Other</span></td>
+              <td><strong>3</strong></td>
+              <td><div style="display:flex;align-items:center;gap:8px;"><div class="bar-container"><div class="bar-fill other" style="width:3.6%"></div></div>3.6%</div></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="summary-row">
+          <span>Cold Email Partners (Combined)</span>
+          <strong>28 calls (33.7%)</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- CALL OUTCOMES -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon green">&#9989;</div>
+        <div>
+          <div class="section-title">Call Outcomes</div>
+          <div class="section-subtitle">Pipeline stage breakdown for 83 March booked calls</div>
+        </div>
+      </div>
+      <div class="metric-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+        <div class="metric-card">
+          <div class="metric-card-value" style="font-size:32px; color: var(--brand-primary);">19</div>
+          <div class="metric-card-label">Closed Audit</div>
+          <div class="metric-card-sub">Assessment sold</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-card-value" style="font-size:32px; color: var(--error);">18</div>
+          <div class="metric-card-label">Not an ICP Fit</div>
+          <div class="metric-card-sub">Disqualified on call</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-card-value" style="font-size:32px; color: var(--text-muted);">11</div>
+          <div class="metric-card-label">No Show / Reschedule</div>
+          <div class="metric-card-sub">Did not attend</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-card-value" style="font-size:32px; color: var(--text-secondary);">35</div>
+          <div class="metric-card-label">Pending Update</div>
+          <div class="metric-card-sub">In active pipeline</div>
+        </div>
+      </div>
+      <div style="margin-top: 24px;">
+        <canvas id="outcomeChart" style="max-height: 260px;"></canvas>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <!-- DEALS CLOSED -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-icon green">&#127942;</div>
+          <div>
+            <div class="section-title">Deals Closed</div>
+            <div class="section-subtitle">8 net new clients signed in March</div>
+          </div>
+        </div>
+        <div>
+          <div class="deal-item">
+            <div class="deal-number">1</div>
+            <div class="deal-info"><div class="deal-name">Josh Eldridge</div><div class="deal-business">XLT</div></div>
+            <div class="deal-date">Mar 3</div>
+          </div>
+          <div class="deal-item">
+            <div class="deal-number">2</div>
+            <div class="deal-info"><div class="deal-name">Joseph Cosgray</div><div class="deal-business">Cow Guys</div></div>
+            <div class="deal-date">Mar 4</div>
+          </div>
+          <div class="deal-item">
+            <div class="deal-number">3</div>
+            <div class="deal-info"><div class="deal-name">Ed Durnil</div><div class="deal-business">Tranzon</div></div>
+            <div class="deal-date">Mar 6</div>
+          </div>
+          <div class="deal-item">
+            <div class="deal-number">4</div>
+            <div class="deal-info"><div class="deal-name">Julian Bryant</div><div class="deal-business">Beyond Driven Enterprises</div></div>
+            <div class="deal-date">Mar 9</div>
+          </div>
+          <div class="deal-item">
+            <div class="deal-number">5</div>
+            <div class="deal-info"><div class="deal-name">Ryan Lask</div><div class="deal-business">Toolbox Widget</div></div>
+            <div class="deal-date">Mar 9</div>
+          </div>
+          <div class="deal-item">
+            <div class="deal-number">6</div>
+            <div class="deal-info"><div class="deal-name">Joe Ventura</div><div class="deal-business">Natural Armor</div></div>
+            <div class="deal-date">Mar 12</div>
+          </div>
+          <div class="deal-item">
+            <div class="deal-number">7</div>
+            <div class="deal-info"><div class="deal-name">David Seruya</div><div class="deal-business">Service Plus</div></div>
+            <div class="deal-date">Mar 13</div>
+          </div>
+          <div class="deal-item">
+            <div class="deal-number">8</div>
+            <div class="deal-info"><div class="deal-name">Andrew Beltran</div><div class="deal-business">Vea Health</div></div>
+            <div class="deal-date">Mar 19</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NO-SHOW BREAKDOWN -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-icon red">&#128683;</div>
+          <div>
+            <div class="section-title">No-Show Breakdown by Source</div>
+            <div class="section-subtitle">11 no-shows across 83 booked calls (13.3% overall)</div>
+          </div>
+        </div>
+        <table class="source-table">
+          <thead>
+            <tr><th>Source</th><th>Booked</th><th>No-Shows</th><th class="right">No-Show Rate</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="source-tag meta">Meta</span></td>
+              <td>38</td>
+              <td><strong>5</strong></td>
+              <td class="right"><span class="rate-badge good">13%</span></td>
+            </tr>
+            <tr>
+              <td><span class="source-tag cold">Cold Outreach</span></td>
+              <td>10</td>
+              <td><strong>2</strong></td>
+              <td class="right"><span class="rate-badge warn">20%</span></td>
+            </tr>
+            <tr>
+              <td><span class="source-tag cold">Ikoni Digital</span></td>
+              <td>11</td>
+              <td><strong>1</strong></td>
+              <td class="right"><span class="rate-badge good">9%</span></td>
+            </tr>
+            <tr>
+              <td><span class="source-tag cold">NuOpp</span></td>
+              <td>1</td>
+              <td><strong>1</strong></td>
+              <td class="right"><span class="rate-badge bad">100%</span></td>
+            </tr>
+            <tr>
+              <td><span class="source-tag other">supportinbox</span></td>
+              <td>1</td>
+              <td><strong>1</strong></td>
+              <td class="right"><span class="rate-badge bad">100%</span></td>
+            </tr>
+            <tr>
+              <td><span class="source-tag other">Unknown / Blank</span></td>
+              <td>12</td>
+              <td><strong>1</strong></td>
+              <td class="right"><span class="rate-badge good">8%</span></td>
+            </tr>
+            <tr>
+              <td><span class="source-tag cold">Wolfscale</span></td>
+              <td>6</td>
+              <td><strong>0</strong></td>
+              <td class="right"><span class="rate-badge good">0%</span></td>
+            </tr>
+            <tr>
+              <td><span class="source-tag organic">Organic</span></td>
+              <td>2</td>
+              <td><strong>0</strong></td>
+              <td class="right"><span class="rate-badge good">0%</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="summary-row">
+          <span>Cold Email Partners No-Show Rate</span>
+          <strong>4 of 28 (14.3%)</strong>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <p>Unicorn Marketers - March 2026 Marketing Scorecard (Draft)</p>
+    <p style="margin-top:4px;">Data through March 25, 2026. Final numbers will be updated after month-end.</p>
+  </div>
+
+  <script>
+    // Call Outcomes Doughnut
+    const outcomeCtx = document.getElementById('outcomeChart').getContext('2d');
+    new Chart(outcomeCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Closed Audit (19)', 'Not ICP Fit (18)', 'No Show (11)', 'Pending Update (35)'],
+        datasets: [{
+          data: [19, 18, 11, 35],
+          backgroundColor: ['#2483C4', '#ff5f57', '#9ca3af', '#d9dfe6'],
+          borderWidth: 0,
+          borderRadius: 4,
+          spacing: 2,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '65%',
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: {
+              padding: 16,
+              usePointStyle: true,
+              pointStyleWidth: 12,
+              font: { size: 12, family: 'Inter' }
+            }
+          }
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
